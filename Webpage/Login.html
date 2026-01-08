@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register</title>
+</head>
+<body>
+
+
+
+<input type="text" id="adminname" placeholder="Create username" id="adn" required><br>
+<input type="password" id="adminpassword" placeholder="crearte password" required >
+
+<hr>
+<button onclick="login()">Login</button>
+<a href="Register.html"><button >Register</button></a>
+<input type="button" value="clear">
+
+
+
+<script>
+
+function login(){
+ const adminname = document.getElementById("adminname").value;
+    const adminpassword = document.getElementById("adminpassword").value;
+
+    fetch("http://localhost:8080/login",{
+        method:"POST",
+        headers:{
+            "Content-Type":"application/json"
+        },
+        body : JSON.stringify({
+
+            adminname :adminname,
+            adminpassword:adminpassword
+
+        })
+
+    })
+    .then(res=>res.text())
+    .then(result=>{
+        if(result==="Success"){
+            localStorage.setItem("user",adminname)
+            window.location.href="Dashboard.html";
+        }else{
+            alert("admin doest exits or invalid credentials");
+        }
+    });
+
+
+
+
+
+
+}
+
+
+</script>
+
+
+    
+</body>
+</html>

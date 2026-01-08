@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register</title>
+</head>
+<body>
+
+
+
+<input type="text" name="adminname" placeholder="Create username" id="adminname" required><br>
+<input type="password" name="adminpassword" id="adminpassword" placeholder="crearte password" required >
+
+<hr>
+<button onclick="register()">Register</button>
+<a href="Login.html"><button >Login </button></a>
+<input type="button" value="clear">
+
+
+
+<script>
+
+function register(){
+
+     const adminname = document.getElementById("adminname").value;
+    const adminpassword = document.getElementById("adminpassword").value;
+
+
+    fetch("http://localhost:8080/register",{
+        method:"POST",
+        headers:{
+            "Content-Type":"application/json"
+        },
+        body : JSON.stringify({
+
+            adminname :adminname,
+            adminpassword:adminpassword
+
+        })
+
+    })
+    .then(res=>res.text())
+    .then(msg=>alert(msg));
+
+
+}
+
+
+</script>
+
+
+    
+</body>
+</html>
